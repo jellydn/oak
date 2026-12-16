@@ -1,6 +1,6 @@
 cask "oak" do
-  version "0.5.55"
-  sha256 "3936b5e034089d924c3f92932b7f918d90f7a0a4cc8fd0961ecf73225b54c7b5"
+  version "0.5.57"
+  sha256 "660e26e4ebab93a4f225fa4e72e03a969d7a36ab2f3c49d0cb44151db67bd361"
 
   url "https://github.com/jellydn/oak/releases/download/v#{version}/Oak-#{version}.dmg"
   name "Oak"
