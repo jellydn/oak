@@ -12,6 +12,7 @@ internal struct DisplayConfig {
     let countdownMode: CountdownDisplayMode
     let isAlwaysOnTop: Bool
     let isBelowNotch: Bool
+    let position: WindowPosition
 
     private enum Keys {
         static let displayTarget = "display.target"
@@ -20,6 +21,7 @@ internal struct DisplayConfig {
         static let countdownDisplayMode = "countdown.displayMode"
         static let alwaysOnTop = "window.alwaysOnTop"
         static let showBelowNotch = "window.showBelowNotch"
+        static let windowPosition = "window.position"
     }
 
     static func registerDefaults(in userDefaults: UserDefaults) {
@@ -27,7 +29,8 @@ internal struct DisplayConfig {
             Keys.displayTarget: DisplayTarget.mainDisplay.rawValue,
             Keys.countdownDisplayMode: CountdownDisplayMode.number.rawValue,
             Keys.alwaysOnTop: true,
-            Keys.showBelowNotch: false
+            Keys.showBelowNotch: false,
+            Keys.windowPosition: WindowPosition.center.rawValue
         ])
     }
 
@@ -40,7 +43,8 @@ internal struct DisplayConfig {
             notchedID: (userDefaults.object(forKey: Keys.notchedDisplayID) as? NSNumber)?.uint32Value,
             countdownMode: CountdownDisplayMode(rawValue: rawMode) ?? .number,
             isAlwaysOnTop: userDefaults.bool(forKey: Keys.alwaysOnTop),
-            isBelowNotch: userDefaults.bool(forKey: Keys.showBelowNotch)
+            isBelowNotch: userDefaults.bool(forKey: Keys.showBelowNotch),
+            position: WindowPosition(rawValue: userDefaults.string(forKey: Keys.windowPosition) ?? "") ?? .center
         )
     }
 
@@ -54,6 +58,10 @@ internal struct DisplayConfig {
 
     static func saveShowBelowNotch(_ value: Bool, to userDefaults: UserDefaults) {
         userDefaults.set(value, forKey: Keys.showBelowNotch)
+    }
+
+    static func saveWindowPosition(_ position: WindowPosition, to userDefaults: UserDefaults) {
+        userDefaults.set(position.rawValue, forKey: Keys.windowPosition)
     }
 
     static func saveDisplayTarget(_ target: DisplayTarget, to userDefaults: UserDefaults) {

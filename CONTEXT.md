@@ -78,13 +78,23 @@ The screen where the notch window should appear:
 | **Main Display**    | The primary monitor (as identified by the system).           |
 | **Notched Display** | The monitor with a physical notch (may be the same as main). |
 
-## Notch Window
+## Window Position
 
-A borderless, non-activating panel positioned at the top-center of a display. Two visual appearances:
+Where the companion window sits at the top of the display target:
 
 | Term | Definition |
 | --- | --- |
-| **Inside Notch** | The window fills the physical notch area of a notched display. Uses wider dimensions. |
+| **Center** | At the notch (or top center on displays without a notch). Default. |
+| **Top Left** | In the top-left corner, below the menu bar. Uses the Inside Notch style on a notched display. |
+| **Top Right** | In the top-right corner, below the menu bar. Uses the Inside Notch style on a notched display. |
+
+## Notch Window
+
+A borderless, non-activating panel positioned at the top of a display (center by default; see Window Position). Two visual appearances:
+
+| Term | Definition |
+| --- | --- |
+| **Inside Notch** | The window fills the physical notch area of a notched display. Uses wider dimensions. The corner positions on a notched display use the same style. |
 | **Below Notch** | The window sits just below the notch area on a notched display. Uses standard dimensions. |
 
 ## Window State

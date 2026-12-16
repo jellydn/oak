@@ -21,6 +21,7 @@ internal final class PresetSettingsStore: ObservableObject {
     @Published private(set) var countdownDisplayMode: CountdownDisplayMode
     @Published private(set) var alwaysOnTop: Bool
     @Published private(set) var showBelowNotch: Bool
+    @Published private(set) var windowPosition: WindowPosition
     @Published private(set) var autoStartNextInterval: Bool
     @Published internal private(set) var theme: AppTheme
 
@@ -61,6 +62,7 @@ internal final class PresetSettingsStore: ObservableObject {
         countdownDisplayMode = display.countdownMode
         alwaysOnTop = display.isAlwaysOnTop
         showBelowNotch = display.isBelowNotch
+        windowPosition = display.position
 
         let behavior = BehaviorConfig.read(from: userDefaults)
         playSoundOnSessionCompletion = behavior.playSoundOnSession
@@ -157,6 +159,12 @@ internal final class PresetSettingsStore: ObservableObject {
         DisplayConfig.saveShowBelowNotch(value, to: userDefaults)
     }
 
+    func setWindowPosition(_ value: WindowPosition) {
+        guard windowPosition != value else { return }
+        windowPosition = value
+        DisplayConfig.saveWindowPosition(value, to: userDefaults)
+    }
+
     func setDisplayTarget(_ target: DisplayTarget) {
         setDisplayTarget(target, screenID: nil)
     }
@@ -243,6 +251,7 @@ internal final class PresetSettingsStore: ObservableObject {
         setCountdownDisplayMode(.number)
         setAlwaysOnTop(true)
         setShowBelowNotch(false)
+        setWindowPosition(.center)
         setAutoStartNextInterval(false)
         setTheme(.oak)
     }

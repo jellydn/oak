@@ -57,7 +57,11 @@ internal struct NotchCompanionView: View {
         let target = settings.displayTarget
         let preferredDisplayID = settings.preferredDisplayID(for: target)
         let targetScreen = NSScreen.screen(for: target, preferredDisplayID: preferredDisplayID)
-        return targetScreen?.hasNotch == true && !settings.showBelowNotch
+        return WindowPositioning.usesInsideNotchStyle(
+            screen: targetScreen,
+            showBelowNotch: settings.showBelowNotch,
+            position: settings.windowPosition
+        )
     }
 
     var body: some View {

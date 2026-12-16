@@ -14,7 +14,7 @@ internal struct SettingsMenuView: View {
     @State private var pageContentHeight = SettingsWindowLayout.initialPageHeight
     @State private var navigationHeight = SettingsWindowLayout.initialNavigationHeight
 
-    private var palette: ThemePalette {
+    internal var palette: ThemePalette {
         presetSettings.theme.palette
     }
 
@@ -161,43 +161,6 @@ private extension SettingsMenuView {
         }
     }
 
-    func settingRow(
-        _ title: String,
-        description: String? = nil,
-        @ViewBuilder control: () -> some View
-    ) -> some View {
-        ViewThatFits(in: .horizontal) {
-            HStack(alignment: .top, spacing: 16) {
-                settingLabel(title, description: description)
-                    .frame(minWidth: 180, maxWidth: .infinity, alignment: .leading)
-
-                control()
-                    .frame(width: 210, alignment: .trailing)
-            }
-
-            VStack(alignment: .leading, spacing: 10) {
-                settingLabel(title, description: description)
-
-                control()
-                    .frame(maxWidth: .infinity, alignment: .leading)
-            }
-        }
-    }
-
-    func settingLabel(_ title: String, description: String?) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
-            Text(title)
-                .font(.body)
-
-            if let description {
-                Text(description)
-                    .font(.caption)
-                    .foregroundColor(palette.secondaryForeground)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-        }
-    }
-
     var generalPage: some View {
         page(title: "General", description: "Choose Oak's appearance and where the notch companion is shown.") {
             settingsGroup(title: "Appearance", systemImage: "paintpalette") {
@@ -210,7 +173,8 @@ private extension SettingsMenuView {
                 }
                 countdownDisplayModePicker
                 alwaysOnTopToggle
-                if hasNotchedScreen {
+                windowPositionPicker
+                if hasNotchedScreen, presetSettings.windowPosition == .center {
                     showBelowNotchToggle
                 }
             }
@@ -404,34 +368,6 @@ private extension SettingsMenuView {
         }
     }
 
-    var alwaysOnTopToggle: some View {
-        settingRow("Always on top", description: "Keep the companion above other windows.") {
-            Toggle(
-                "Always on top",
-                isOn: Binding(
-                    get: { presetSettings.alwaysOnTop },
-                    set: { presetSettings.setAlwaysOnTop($0) }
-                )
-            )
-            .labelsHidden()
-            .toggleStyle(.switch)
-        }
-    }
-
-    var showBelowNotchToggle: some View {
-        settingRow("Position", description: "Place the companion below the physical notch.") {
-            Toggle(
-                "Show below notch",
-                isOn: Binding(
-                    get: { presetSettings.showBelowNotch },
-                    set: { presetSettings.setShowBelowNotch($0) }
-                )
-            )
-            .labelsHidden()
-            .toggleStyle(.switch)
-        }
-    }
-
     var autoStartNextIntervalToggle: some View {
         settingRow(
             "Auto-start next interval",
@@ -447,10 +383,6 @@ private extension SettingsMenuView {
             .labelsHidden()
             .toggleStyle(.switch)
         }
-    }
-
-    var hasNotchedScreen: Bool {
-        NSScreen.screens.contains { $0.hasNotch }
     }
 
     var displayTargetBinding: Binding<DisplayTarget> {

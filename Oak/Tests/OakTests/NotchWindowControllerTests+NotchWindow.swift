@@ -136,4 +136,41 @@ internal extension NotchWindowControllerTests {
 
         XCTAssertFalse(window?.ignoresMouseEvents ?? true, "NotchWindow should accept mouse events")
     }
+
+    func testNotchWindowMovesToTopCornersBelowMenuBar() throws {
+        let window = try XCTUnwrap(windowController.window as? NotchWindow)
+        let target = presetSettings.displayTarget
+        let screen = try XCTUnwrap(
+            NSScreen.screen(for: target, preferredDisplayID: presetSettings.preferredDisplayID(for: target))
+        )
+        let margin = WindowPositioning.cornerMargin
+        // Corners keep the inside-notch style on a notched display.
+        let expectedWidth = screen.hasNotch ? NotchLayout.insideNotchCollapsedWidth : NotchLayout.collapsedWidth
+
+        func waitForFrame(_ matches: (NSRect) -> Bool) -> Bool {
+            let endTime = Date().addingTimeInterval(1.0)
+            while Date() < endTime {
+                if matches(window.frame) {
+                    return true
+                }
+                RunLoop.main.run(until: Date().addingTimeInterval(0.02))
+            }
+            return false
+        }
+
+        presetSettings.setWindowPosition(.topLeft)
+        XCTAssertTrue(waitForFrame {
+            abs($0.minX - (screen.visibleFrame.minX + margin)) <= 1
+                && abs($0.maxY - screen.visibleFrame.maxY) <= 1
+        }, "Window should sit at the top-left corner below the menu bar, got \(window.frame)")
+
+        presetSettings.setWindowPosition(.topRight)
+        XCTAssertTrue(waitForFrame {
+            abs($0.maxX - (screen.visibleFrame.maxX - margin)) <= 1
+                && abs($0.maxY - screen.visibleFrame.maxY) <= 1
+                && abs($0.width - expectedWidth) <= 1
+        }, "Window should sit at the top-right corner, got \(window.frame)")
+
+        XCTAssertEqual(PresetSettingsStore(userDefaults: testUserDefaults).windowPosition, .topRight)
+    }
 }

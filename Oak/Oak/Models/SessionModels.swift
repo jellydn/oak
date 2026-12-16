@@ -152,3 +152,22 @@ internal enum DisplayTarget: String, CaseIterable, Identifiable {
         }
     }
 }
+
+/// Horizontal placement of the companion window at the top of the screen.
+internal enum WindowPosition: String, CaseIterable, Identifiable {
+    case topLeft
+    case center
+    case topRight
+
+    var id: String {
+        rawValue
+    }
+
+    var displayName: String {
+        switch self {
+        case .topLeft: "Left"
+        case .center: "Center"
+        case .topRight: "Right"
+        }
+    }
+}

@@ -5,14 +5,30 @@ import CoreGraphics
 /// Centralizes frame math, Y-position, width selection, and frame-delta checks.
 @MainActor
 internal enum WindowPositioning {
+    /// Horizontal gap between the screen edge and the window in the top-left and top-right positions.
+    static let cornerMargin: CGFloat = 8
+
+    /// Whether the window uses the inside-notch style and widths.
+    /// Corners on a notched display always use it; at the center, "Below notch" turns it off.
+    static func usesInsideNotchStyle(screen: NSScreen?, showBelowNotch: Bool, position: WindowPosition) -> Bool {
+        guard screen?.hasNotch == true else { return false }
+        return position != .center || !showBelowNotch
+    }
+
     /// Calculate Y position for notch-first UI.
     static func calculateYPosition(
         for screen: NSScreen?,
         height: CGFloat,
         alwaysOnTop: Bool,
-        showBelowNotch: Bool = false
+        showBelowNotch: Bool = false,
+        position: WindowPosition = .center
     ) -> CGFloat {
         guard let screen else { return 0 }
+
+        // Corners sit below the menu bar so they never cover app menus or status items.
+        if position != .center {
+            return screen.visibleFrame.maxY - height
+        }
 
         if screen.hasNotch {
             if showBelowNotch {
@@ -33,9 +49,12 @@ internal enum WindowPositioning {
     }
 
     /// Determine collapsed and expanded widths for the given screen.
-    static func widths(for screen: NSScreen?, showBelowNotch: Bool) -> (collapsed: CGFloat, expanded: CGFloat) {
-        let isInsideNotch = screen?.hasNotch == true && !showBelowNotch
-        if isInsideNotch {
+    static func widths(
+        for screen: NSScreen?,
+        showBelowNotch: Bool,
+        position: WindowPosition = .center
+    ) -> (collapsed: CGFloat, expanded: CGFloat) {
+        if usesInsideNotchStyle(screen: screen, showBelowNotch: showBelowNotch, position: position) {
             return (
                 collapsed: NotchLayout.insideNotchCollapsedWidth,
                 expanded: NotchLayout.insideNotchExpandedWidth
@@ -50,7 +69,11 @@ internal enum WindowPositioning {
             for: settings.displayTarget,
             preferredDisplayID: settings.preferredDisplayID(for: settings.displayTarget)
         )
-        return widths(for: initialScreen, showBelowNotch: settings.showBelowNotch)
+        return widths(
+            for: initialScreen,
+            showBelowNotch: settings.showBelowNotch,
+            position: settings.windowPosition
+        )
     }
 
     /// Build the full window frame for a given state.
@@ -59,15 +82,23 @@ internal enum WindowPositioning {
         width: CGFloat,
         height: CGFloat,
         alwaysOnTop: Bool,
-        showBelowNotch: Bool
+        showBelowNotch: Bool,
+        position: WindowPosition = .center
     ) -> NSRect {
-        let screenFrame = screen?.frame ?? .zero
-        let xPosition = screenFrame.midX - (width / 2)
+        let xPosition: CGFloat = switch position {
+        case .center:
+            (screen?.frame ?? .zero).midX - (width / 2)
+        case .topLeft:
+            (screen?.visibleFrame ?? .zero).minX + cornerMargin
+        case .topRight:
+            (screen?.visibleFrame ?? .zero).maxX - width - cornerMargin
+        }
         let yPosition = calculateYPosition(
             for: screen,
             height: height,
             alwaysOnTop: alwaysOnTop,
-            showBelowNotch: showBelowNotch
+            showBelowNotch: showBelowNotch,
+            position: position
         )
         return NSRect(x: xPosition, y: yPosition, width: width, height: height)
     }

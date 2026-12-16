@@ -16,6 +16,7 @@ internal class NotchWindowController: NSWindowController {
     private var displayTargetCancellable: AnyCancellable?
     private var alwaysOnTopCancellable: AnyCancellable?
     private var showBelowNotchCancellable: AnyCancellable?
+    private var windowPositionCancellable: AnyCancellable?
 
     init(
         presetSettings: PresetSettingsStore,
@@ -39,7 +40,8 @@ internal class NotchWindowController: NSWindowController {
             displayTarget: presetSettings.displayTarget,
             preferredDisplayID: presetSettings.preferredDisplayID(for: presetSettings.displayTarget),
             alwaysOnTop: presetSettings.alwaysOnTop,
-            showBelowNotch: presetSettings.showBelowNotch
+            showBelowNotch: presetSettings.showBelowNotch,
+            position: presetSettings.windowPosition
         )
         super.init(window: window)
 
@@ -99,6 +101,12 @@ internal class NotchWindowController: NSWindowController {
                 guard let self else { return }
                 requestFrameUpdate(for: lastExpandedState, forceReposition: true)
             }
+
+        windowPositionCancellable = presetSettings.$windowPosition
+            .sink { [weak self] _ in
+                guard let self else { return }
+                requestFrameUpdate(for: lastExpandedState, forceReposition: true)
+            }
     }
 
     @available(*, unavailable)
@@ -115,6 +123,7 @@ internal class NotchWindowController: NSWindowController {
         displayTargetCancellable?.cancel()
         alwaysOnTopCancellable?.cancel()
         showBelowNotchCancellable?.cancel()
+        windowPositionCancellable?.cancel()
     }
 
     func cleanup() {
@@ -123,6 +132,7 @@ internal class NotchWindowController: NSWindowController {
         displayTargetCancellable?.cancel()
         alwaysOnTopCancellable?.cancel()
         showBelowNotchCancellable?.cancel()
+        windowPositionCancellable?.cancel()
         viewModel.cleanup()
     }
 
@@ -171,7 +181,11 @@ internal class NotchWindowController: NSWindowController {
             for: activeTarget,
             preferredDisplayID: preferredDisplayID
         )
-        let widths = WindowPositioning.widths(for: resolvedScreen, showBelowNotch: presetSettings.showBelowNotch)
+        let widths = WindowPositioning.widths(
+            for: resolvedScreen,
+            showBelowNotch: presetSettings.showBelowNotch,
+            position: presetSettings.windowPosition
+        )
         window.contentMinSize = NSSize(width: widths.collapsed, height: NotchLayout.height)
         window.contentMaxSize = NSSize(width: widths.expanded, height: NotchLayout.height)
 
@@ -181,7 +195,8 @@ internal class NotchWindowController: NSWindowController {
             width: targetWidth,
             height: NotchLayout.height,
             alwaysOnTop: presetSettings.alwaysOnTop,
-            showBelowNotch: presetSettings.showBelowNotch
+            showBelowNotch: presetSettings.showBelowNotch,
+            position: presetSettings.windowPosition
         )
 
         guard WindowPositioning.shouldApplyFrameUpdate(
@@ -209,7 +224,8 @@ internal class NotchWindow: NSPanel {
         displayTarget: DisplayTarget,
         preferredDisplayID: CGDirectDisplayID?,
         alwaysOnTop: Bool = false,
-        showBelowNotch: Bool = false
+        showBelowNotch: Bool = false,
+        position: WindowPosition = .center
     ) {
         let screen = NSScreen.screen(for: displayTarget, preferredDisplayID: preferredDisplayID)
         let frame = WindowPositioning.calculateFrame(
@@ -217,7 +233,8 @@ internal class NotchWindow: NSPanel {
             width: width,
             height: height,
             alwaysOnTop: alwaysOnTop,
-            showBelowNotch: showBelowNotch
+            showBelowNotch: showBelowNotch,
+            position: position
         )
 
         super.init(
