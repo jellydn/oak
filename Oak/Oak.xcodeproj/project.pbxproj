@@ -34,6 +34,7 @@
 		2B1AAA5D6C171708D605422C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = FB76FC9D1AD0AE2791AD57E5 /* Assets.xcassets */; };
 		2D836962D4B6C079D2F2653A /* FocusSessionCheckpointStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70AD4FD884D006560733D68C /* FocusSessionCheckpointStore.swift */; };
 		2E0FF0A4E0A53FA57521D6D9 /* ambient_forest.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 7D93E5502BBC8DD90FD136BB /* ambient_forest.m4a */; };
+		2E831EC1E7E021C74B74949F /* SettingsMenuView+Display.swift in Sources */ = {isa = PBXBuildFile; fileRef = 467035358E224EA9241B12A2 /* SettingsMenuView+Display.swift */; };
 		3007E12D7C9341A05443402A /* SessionTimerServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA71DF374BE14AAE57917F4E /* SessionTimerServiceTests.swift */; };
 		33CC64AC8D322C6C3A7F8191 /* AudioRenderBufferFiller.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1B5AE40E70CA467E91B27A0 /* AudioRenderBufferFiller.swift */; };
 		39B659A9DA438E70743E07F9 /* CircularProgressRing.swift in Sources */ = {isa = PBXBuildFile; fileRef = D875A8103C5D96B028D6ED5C /* CircularProgressRing.swift */; };
@@ -184,6 +185,7 @@
 		424AE3BC96A6FE903D45DA74 /* OakIOSApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OakIOSApp.swift; sourceTree = "<group>"; };
 		451C36F9BC7A6103BF32362C /* OakApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OakApp.swift; sourceTree = "<group>"; };
 		454BAD66455AFEFEFD7EEA79 /* SessionDurationConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionDurationConfig.swift; sourceTree = "<group>"; };
+		467035358E224EA9241B12A2 /* SettingsMenuView+Display.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SettingsMenuView+Display.swift"; sourceTree = "<group>"; };
 		4964392FCE4F73540655F3AA /* FocusCompletionNotifierTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusCompletionNotifierTests.swift; sourceTree = "<group>"; };
 		4FB5FB706C0805CF8956373D /* OakIOSTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = OakIOSTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		53877747FE72F8926A70A9E0 /* FocusSessionViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusSessionViewModel.swift; sourceTree = "<group>"; };
@@ -447,6 +449,7 @@
 				EA36A47C5BB3764BB7DAD70B /* PresetEditorView.swift */,
 				D924AA0A4E1BF237979F3114 /* ProgressMenuView.swift */,
 				23364F4B016E445E5657BF63 /* SettingsMenuView.swift */,
+				467035358E224EA9241B12A2 /* SettingsMenuView+Display.swift */,
 				EF411093C5FAF15BE7A8E253 /* SettingsVersion.swift */,
 				BFA83F3413DAB67DF07EB6C6 /* SettingsWindowLayout.swift */,
 				D9E56FB534D3736A6E1C03BD /* SupportSectionView.swift */,
@@ -730,6 +733,7 @@
 				4EBBE83E80DF3FF02EBDAE16 /* SessionDurationConfig.swift in Sources */,
 				CE3A4934C57D1C203D016F96 /* SessionModels.swift in Sources */,
 				F51DE81C4543A035DA93A6F7 /* SessionTimerService.swift in Sources */,
+				2E831EC1E7E021C74B74949F /* SettingsMenuView+Display.swift in Sources */,
 				716599FCD65FC35919E253E8 /* SettingsMenuView.swift in Sources */,
 				18D96BDAC4D3D59EFCEAEC21 /* SettingsVersion.swift in Sources */,
 				2588625D28CFDB8E4FAD305F /* SettingsWindowLayout.swift in Sources */,
